@@ -494,7 +494,19 @@ export class TogglesLayoutFeature extends FeatureBase {
 		);
 		this.maid.connectJob(Global.QuickSettingsMenu, "menu-closed", () => {
 			this.resetDragState();
+			if (this.currentPage !== 0) {
+				this.setPage(0, false);
+			}
 		});
+		this.maid.connectJob(
+			Global.QuickSettingsMenu,
+			"open-state-changed",
+			(_menu: unknown, isOpen: boolean) => {
+				if (isOpen && this.currentPage !== 0) {
+					this.setPage(0, false);
+				}
+			},
+		);
 		this.maid.functionJob(() => {
 			Global.QuickSettingsGrid?.queue_relayout();
 		}, -10);
